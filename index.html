@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Gift for Noor & Alina</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #e9eadc;
+  color: #344638;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+#garden {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -40px;
+  animation: falling linear infinite;
+  opacity: .75;
+}
+
+@keyframes falling {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 490px;
+  text-align: center;
+}
+
+.top {
+  margin-bottom: 25px;
+}
+
+.top small {
+  letter-spacing: 4px;
+  font-size: 11px;
+  color: #75866c;
+}
+
+.top h1 {
+  font-size: 27px;
+  font-weight: normal;
+  margin-top: 12px;
+  font-style: italic;
+}
+
+.envelope-area {
+  perspective: 1000px;
+  margin: 25px auto;
+  width: min(310px, 90vw);
+  height: 210px;
+  position: relative;
+  cursor: pointer;
+}
+
+.envelope {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: #83947a;
+  border-radius: 5px;
+  box-shadow: 0 14px 35px #40543c30;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #aab69b;
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+  z-index: 4;
+  transform-origin: top;
+  transition: transform 1s ease;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #687e64;
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  z-index: 3;
+}
+
+.letter-preview {
+  position: absolute;
+  left: 8%;
+  top: 12%;
+  width: 84%;
+  height: 78%;
+  background: #f9f7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: transform 1s ease;
+  border-radius: 3px;
+  z-index: 2;
+  color: #536b4e;
+}
+
+.envelope.open .letter-preview {
+  transform: translateY(-105px);
+}
+
+.seal {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%,-50%);
+  width: 48px;
+  height: 48px;
+  background: #e8dcb9;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  transition: opacity .5s;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+.instruction {
+  font-size: 14px;
+  color: #72816b;
+  margin-top: 22px;
+}
+
+.letter {
+  display: none;
+  margin: 45px auto 0;
+  background: #faf8ed;
+  border: 1px solid #d8d7c4;
+  border-radius: 5px;
+  padding: 35px 25px;
+  box-shadow: 0 12px 35px #43523b20;
+  animation: appear 1.2s ease;
+  position: relative;
+}
+
+.letter.show {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flower {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.letter h2 {
+  font-size: 34px;
+  font-weight: normal;
+  font-style: italic;
+  color: #52694e;
+  line-height: 1.3;
+}
+
+.letter .sub {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #92977d;
+  margin: 13px 0 23px;
+}
+
+.message {
+  font-size: 17px;
+  line-height: 1.9;
+  color: #5e6754;
+}
+
+.line {
+  margin: 23px auto;
+  width: 65%;
+  border-top: 1px solid #d9ddca;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  background: #657d60;
+  color: #fffdf2;
+  padding: 14px 24px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: .3s;
+}
+
+button:hover {
+  background: #435d43;
+  transform: translateY(-3px);
+}
+
+.extra {
+  display: none;
+  margin-top: 24px;
+  line-height: 1.9;
+  color: #53694f;
+  font-style: italic;
+  animation: appear 1s ease;
+}
+
+.extra.show {
+  display: block;
+}
+
+.signature {
+  margin-top: 25px;
+  font-style: italic;
+  color: #71856b;
+  font-size: 18px;
+}
+
+.footer {
+  font-size: 12px;
+  color: #92977d;
+  margin-top: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="garden"></div>
+
+<div class="container">
+
+  <div class="top">
+    <small>A LITTLE SOMETHING FOR YOU</small>
+    <h1>Made with love & a little sunshine ☀</h1>
+  </div>
+
+  <div class="envelope-area" onclick="openLetter()">
+    <div class="envelope" id="envelope">
+
+      <div class="letter-preview">
+        <span style="font-size:30px">🌼</span>
+        <p style="margin-top:8px">For my favourite people</p>
+      </div>
+
+      <div class="seal">✿</div>
+    </div>
+  </div>
+
+  <p class="instruction" id="instruction">
+    A little letter is waiting for you... tap to open ♡
+  </p>
+
+  <section class="letter" id="letter">
+
+    <div class="flower">🌿 🌼 🌿</div>
+
+    <p class="sub">TO MY DEAREST FRIENDS</p>
+
+    <h2>Noor & Alina</h2>
+
+    <div class="line"></div>
+
+    <p class="message">
+      I love you guys and I am so blessed to have you
+      both in my life. ♡
+      <br><br>
+      Thank you for being a part of my world.
+      For the laughs, the memories, the conversations
+      and all those little moments that become
+      beautiful memories.
+      <br><br>
+      Life is a little sweeter with you two in it.
+    </p>
+
+    <div class="line"></div>
+
+    <button onclick="showSurprise()">
+      One more little thing ✿
+    </button>
+
+    <div class="extra" id="extra">
+      <h3 style="font-weight:normal;font-size:23px">
+        A wish for you both 🌷
+      </h3>
+
+      May your lives always be filled with
+      happiness, beautiful opportunities,
+      genuine people and countless reasons
+      to smile.
+      <br><br>
+      And wherever life takes us, I hope
+      we always have beautiful memories
+      to look back on.
+      <br><br>
+      <strong>Love you both, always. ♡</strong>
+
+      <div style="font-size:28px;margin-top:15px">
+        🦋 🌿 🌼 🕊️
+      </div>
+    </div>
+
+    <div class="signature">
+      With love, always ♡
+    </div>
+
+  </section>
+
+  <p class="footer">
+    a little corner of the internet, made just for you two
+  </p>
+
+</div>
+
+<script>
+
+// Floating flowers and leaves
+const garden = document.getElementById("garden");
+
+const decorations = ["🌼","✿","🍃","🦋","✧","🌿"];
+
+for (let i = 0; i < 28; i++) {
+  const p = document.createElement("span");
+  p.className = "petal";
+  p.textContent =
+    decorations[Math.floor(Math.random()*decorations.length)];
+
+  p.style.left = Math.random()*100 + "%";
+  p.style.animationDuration = (8 + Math.random()*12) + "s";
+  p.style.animationDelay = (-Math.random()*15) + "s";
+  p.style.fontSize = (12 + Math.random()*17) + "px";
+
+  garden.appendChild(p);
+}
+
+// Open envelope
+function openLetter() {
+  const envelope = document.getElementById("envelope");
+
+  if (envelope.classList.contains("open")) return;
+
+  envelope.classList.add("open");
+
+  document.getElementById("instruction").textContent =
+    "Your little surprise is here ♡";
+
+  setTimeout(() => {
+    document.getElementById("letter").classList.add("show");
+
+    document.getElementById("letter").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }, 1000);
+}
+
+// Reveal extra message
+function showSurprise() {
+  const extra = document.getElementById("extra");
+  extra.classList.add("show");
+
+  extra.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+</script>
+
+</body>
+</html>
